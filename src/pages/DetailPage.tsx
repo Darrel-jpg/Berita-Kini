@@ -158,8 +158,8 @@ export default function DetailPage({ onSelectCategory }: DetailPageProps) {
         </span>
       </nav>
 
-      <div className="flex flex-col items-start gap-14 pb-16 lg:flex-row lg:justify-between lg:gap-[22px] lg:pb-[96px]">
-        <div className="flex min-w-0 flex-1 flex-col gap-16 lg:gap-[120px] xl:gap-[140px]">
+      <div className="flex w-full flex-col items-stretch gap-14 pb-16 lg:flex-row lg:items-start lg:justify-between lg:gap-[22px] lg:pb-[96px]">
+        <div className="flex w-full min-w-0 flex-1 flex-col gap-16 lg:gap-[120px] xl:gap-[140px]">
           <article className="flex w-full flex-col gap-8 lg:gap-[56px]">
             <div className="flex w-full flex-col gap-[36px]">
               <div className="flex w-full flex-col items-start gap-[24px]">
@@ -231,12 +231,12 @@ export default function DetailPage({ onSelectCategory }: DetailPageProps) {
               </p>
 
               {article.link && (
-                <div className="mt-2 flex flex-col gap-3 rounded-[12px] border border-[#e0e0e0] bg-[#f8fafc] p-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex flex-col gap-1">
+                <div className="mt-2 flex w-full flex-col gap-3 rounded-[12px] border border-[#e0e0e0] bg-[#f8fafc] p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="font-inter text-[14px] font-semibold text-[#333333]">
                       Sumber Resmi: {article.portalName}
                     </span>
-                    <span className="font-inter text-[13px] font-normal text-[#526071] line-clamp-1">
+                    <span className="font-inter text-[13px] font-normal text-[#526071] break-all line-clamp-1">
                       {article.link}
                     </span>
                   </div>

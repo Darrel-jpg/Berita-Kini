@@ -26,7 +26,7 @@ export default function App() {
   const isDetailRoute = location.pathname.startsWith('/berita/');
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#333333]">
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-white text-[#333333]">
       <Navbar
         activeCategory={isDetailRoute ? null : activeCategory}
         onSelectCategory={handleSelectCategory}
