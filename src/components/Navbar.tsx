@@ -37,7 +37,7 @@ export default function Navbar({ activeCategory, onSelectCategory }: NavbarProps
       }`}
     >
       <div className="mx-auto flex h-[84px] lg:h-[106px] max-w-[1440px] items-center justify-between px-5 sm:px-10 lg:px-[72px]">
-        {/* Logo matching Figma Home & Home - Scroll */}
+        {/* Logo */}
         <Link
           to="/"
           onClick={() => handleNavClick('beranda')}

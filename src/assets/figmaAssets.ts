@@ -1,12 +1,12 @@
 export const FIGMA_ASSETS = {
-  // Logos & Masks
+  // Logo
   logoMaskNav: '/assets/figma/logo-mask-nav.svg',
   logoMarkBlue: '/assets/figma/logo-mark-blue.svg',
   logoMarkWhiteNav: '/assets/figma/logo-mark-white-nav.svg',
   logoMaskFooter: '/assets/figma/logo-mask-footer.svg',
   logoMarkFooter: '/assets/figma/logo-mark-footer.svg',
 
-  // UI Icons & Separators
+  // UI icon & separators
   arrowLeftShort: '/assets/figma/bi-arrow-left-short.svg',
   arrowRightShort: '/assets/figma/bi-arrow-right-short.svg',
   calendarEvent: '/assets/figma/bi-calendar-event.svg',
@@ -25,13 +25,13 @@ export const FIGMA_ASSETS = {
   commentChevronLeft: '/assets/figma/bi-comment-chevron-left.svg',
   commentChevronRight: '/assets/figma/bi-comment-chevron-right.svg',
 
-  // Social & Footer Icons
+  // Social & footer icon
   youtube: '/assets/figma/bi-youtube.svg',
   instagram: '/assets/figma/bi-instagram.svg',
   facebook: '/assets/figma/bi-facebook.svg',
   sendFill: '/assets/figma/bi-send-fill.svg',
 
-  // Promotional Tour Banner (Malang Mbois City Tour)
+  // Promotional tour banner
   adMuseumBrawijaya: '/assets/figma/ad-museum-brawijaya.png',
   adKayoetangan: '/assets/figma/ad-kayoetangan.png',
   adKebunBinatang: '/assets/figma/ad-kebun-binatang.png',
@@ -41,7 +41,7 @@ export const FIGMA_ASSETS = {
   adPaperPlane: '/assets/figma/ad-paper-plane.svg',
   adIndicator: '/assets/figma/ad-indicator.svg',
 
-  // Avatars & Fallbacks
+  // Avatars & fallback
   avatarCurrentUser: '/assets/figma/avatar-current-user.png',
   avatarCommenter1: '/assets/figma/avatar-commenter-1.png',
   avatarCommenter2: '/assets/figma/avatar-commenter-2.png',

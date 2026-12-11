@@ -16,7 +16,6 @@ export default function PortalFilterBar({
   return (
     <div className="w-full border-b border-[#f2f2f2]">
       <div className="flex items-center justify-between gap-4">
-        {/* Single-row horizontal scrollable tabs on mobile/tablet, clean underline tabs on desktop */}
         <div
           role="tablist"
           aria-label="Filter Sumber Portal Berita"

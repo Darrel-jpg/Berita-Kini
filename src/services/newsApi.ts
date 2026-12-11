@@ -158,7 +158,6 @@ const feedCache = new Map<string, { timestamp: number; articles: NewsArticle[] }
 const articleStore = new Map<string, NewsArticle>();
 const SESSION_STORAGE_KEY = 'berita_kini_articles_v1';
 
-// Circuit breaker for primary API so if primary Vercel deployment is disabled, subsequent fetches don't wait
 let primaryApiAvailable = true;
 
 function loadStoredArticles(): Record<string, NewsArticle> {
@@ -186,7 +185,6 @@ function persistArticles(articles: NewsArticle[]) {
     }
     sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(existing));
   } catch {
-    // Ignore storage quota errors
   }
 }
 
@@ -449,7 +447,6 @@ export async function fetchNewsFeed(
     throw new Error('Gagal memuat berita dari seluruh sumber portal. Periksa koneksi internet Anda.');
   }
 
-  // Interleave top items & sort by date so all 5 portals get balanced visibility
   const combined = perPortalLists.flat();
   const seenLinks = new Set<string>();
   const deduplicated: NewsArticle[] = [];

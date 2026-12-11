@@ -25,7 +25,7 @@ export default function PopularNewsSection({
         isSidebar ? 'w-full lg:w-[419px] shrink-0' : 'w-full'
       }`}
     >
-      {/* Section Header matching Figma */}
+      {/* Section Header */}
       <div className="flex items-center gap-[16px] py-[12px]">
         <div className="h-[34px] w-[4px] shrink-0 rounded-[200px] bg-[#0090ff]" />
         <h2 className="font-nunito text-[24px] font-bold leading-[1.4] text-black whitespace-nowrap">
@@ -50,14 +50,14 @@ export default function PopularNewsSection({
                 isSidebar ? 'w-full min-h-[160px]' : 'flex-1 min-w-0 min-h-[160px]'
               }`}
             >
-              {/* Number Badge (#1f2b39 pill at top-left overlapping thumbnail) */}
+              {/* Number Badge */}
               <div className="absolute left-[5px] top-0 z-10 flex h-[37px] w-[35px] items-center justify-center rounded-[200px] bg-[#1f2b39]">
                 <span className="font-nunito text-[18px] font-bold leading-[1.4] text-white">
                   {index + 1}
                 </span>
               </div>
 
-              {/* Thumbnail 147x128 */}
+              {/* Thumbnail */}
               <div className="relative h-[128px] w-[130px] sm:w-[147px] shrink-0 overflow-hidden rounded-[12px] bg-[#e0e0e0]">
                 <img
                   src={article.thumbnail}
@@ -96,7 +96,6 @@ export default function PopularNewsSection({
               </div>
             </Link>
 
-            {/* Figma Divider between items */}
             {index < items.length - 1 &&
               (isSidebar ? (
                 <div className="w-full overflow-hidden">

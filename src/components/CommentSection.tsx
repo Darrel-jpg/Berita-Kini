@@ -347,7 +347,6 @@ export default function CommentSection({
         }
       }
     } catch {
-      // Fallback to contextual defaults
     }
     setComments(getContextualDefaultComments(articleId, categorySlug));
     setPage(1);
@@ -358,7 +357,6 @@ export default function CommentSection({
     try {
       localStorage.setItem(storageKey, JSON.stringify(updated));
     } catch {
-      // Ignore storage quota errors
     }
   };
 
@@ -429,7 +427,7 @@ export default function CommentSection({
       </div>
 
       <div className="flex w-full flex-col gap-[16px]">
-        {/* Comment Input Form matching Figma */}
+        {/* Comment Input */}
         <form
           onSubmit={handleAddComment}
           className="flex w-full items-start gap-[16px] border-b border-[#e0e0e0] bg-white p-4 sm:p-[24px]"
@@ -536,7 +534,7 @@ export default function CommentSection({
               </div>
             </div>
 
-            {/* Nested Replies (Sub - List) matching Figma pl-[72px] */}
+            {/* Nested Replies */}
             {comment.replies.map((reply) => (
               <div
                 key={reply.id}
@@ -582,7 +580,7 @@ export default function CommentSection({
           </div>
         ))}
 
-        {/* Comment Pagination matching Figma Detail Berita */}
+        {/* Comment Pagination */}
         <div className="flex min-h-[68px] w-full flex-wrap items-center justify-between gap-4 bg-white px-[16px] py-[16px]">
           <div className="flex items-center gap-[16px]">
             <span className="font-inter text-[16px] font-normal leading-[26px] text-[#333333]">

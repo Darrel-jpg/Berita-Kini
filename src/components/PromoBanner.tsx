@@ -68,7 +68,6 @@ const PROMO_SLIDES: PromoSlide[] = [
   },
 ];
 
-// Clone last slide at index 0 and first slide at end for seamless infinite swipe in both directions
 const EXTENDED_SLIDES: PromoSlide[] = [
   PROMO_SLIDES[PROMO_SLIDES.length - 1],
   ...PROMO_SLIDES,
@@ -76,7 +75,6 @@ const EXTENDED_SLIDES: PromoSlide[] = [
 ];
 
 export default function PromoBanner() {
-  // trackIndex 1..PROMO_SLIDES.length corresponds to real slides 0..PROMO_SLIDES.length-1
   const [trackIndex, setTrackIndex] = useState<number>(1);
   const [enableTransition, setEnableTransition] = useState<boolean>(true);
   const [isPaused, setIsPaused] = useState<boolean>(false);
@@ -98,7 +96,6 @@ export default function PromoBanner() {
     return idx;
   }, []);
 
-  // Auto-advance every 4.5s when not hovered or dragged
   useEffect(() => {
     if (isPaused || isDragging) return;
     const interval = window.setInterval(() => {
@@ -121,7 +118,6 @@ export default function PromoBanner() {
     }
   };
 
-  // Re-enable smooth transition on next animation frame after silent snap
   useEffect(() => {
     if (!enableTransition) {
       const raf1 = window.requestAnimationFrame(() => {
@@ -137,7 +133,6 @@ export default function PromoBanner() {
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
 
-    // If user grabs during an edge clone transition, snap immediately first
     const normalized = normalizeCloneIndex(trackIndex);
     if (normalized !== trackIndex) {
       setEnableTransition(false);
@@ -189,7 +184,6 @@ export default function PromoBanner() {
       onMouseLeave={() => setIsPaused(false)}
       className="flex w-full flex-col items-center gap-[24px] py-[24px] lg:py-[44px]"
     >
-      {/* Swipeable / Draggable Carousel Viewport */}
       <div
         ref={viewportRef}
         onPointerDown={handlePointerDown}
@@ -215,7 +209,6 @@ export default function PromoBanner() {
               style={{ backgroundColor: slide.bgColor }}
               className="relative flex w-full shrink-0 flex-col lg:flex-row lg:items-center lg:justify-between overflow-hidden rounded-[24px] px-6 py-10 sm:px-12 lg:h-[407px] lg:px-[92px] lg:py-0"
             >
-              {/* Left Copy matching Figma Montserrat SemiBold 46.39px & Medium 19.882px */}
               <div className="z-10 flex max-w-[440px] flex-col gap-[8.28px] text-white">
                 <h2 className="font-montserrat text-[28px] sm:text-[36px] lg:text-[46.39px] font-semibold leading-normal">
                   {slide.title}
@@ -225,10 +218,8 @@ export default function PromoBanner() {
                 </p>
               </div>
 
-              {/* Right Collage matching Figma coordinates & assets */}
               <div className="relative mx-auto mt-6 lg:mx-0 lg:mt-0 h-[300px] sm:h-[378.76px] w-full max-w-[583.85px] shrink-0 overflow-visible pointer-events-none">
                 <div className="relative h-full w-full scale-[0.68] xs:scale-[0.8] sm:scale-100 origin-center lg:origin-right">
-                  {/* Background Circle */}
                   <div className="absolute left-[70.12px] top-[96.24px]">
                     <img
                       src={FIGMA_ASSETS.adEllipse}
@@ -238,7 +229,6 @@ export default function PromoBanner() {
                     />
                   </div>
 
-                  {/* Dashed Vector 2 (Top-Left Flight Path) */}
                   <div className="absolute left-[23.71px] top-[1.59px]">
                     <img
                       src={FIGMA_ASSETS.adVector2}
@@ -248,7 +238,6 @@ export default function PromoBanner() {
                     />
                   </div>
 
-                  {/* Dashed Vector 3 (Bottom-Right Path) */}
                   <div className="absolute left-[409.7px] top-[205.66px]">
                     <img
                       src={FIGMA_ASSETS.adVector3}
@@ -258,7 +247,6 @@ export default function PromoBanner() {
                     />
                   </div>
 
-                  {/* Paper Plane */}
                   <div className="absolute left-[271.1px] top-[21.22px]">
                     <img
                       src={FIGMA_ASSETS.adPaperPlane}
@@ -268,7 +256,6 @@ export default function PromoBanner() {
                     />
                   </div>
 
-                  {/* Decorative Rotated Squares */}
                   <div className="absolute left-[89.58px] top-[269.08px] flex h-[18.83px] w-[18.83px] items-center justify-center">
                     <div className="h-[15.21px] w-[15.21px] rotate-[16.07deg] rounded-[4.72px] bg-[#f1f5fc]" />
                   </div>
@@ -279,7 +266,6 @@ export default function PromoBanner() {
                     <div className="h-[10.39px] w-[9.13px] -rotate-[12.37deg] rounded-[3.14px] bg-[#f5bf17]" />
                   </div>
 
-                  {/* Card 1 (Left Tilted Polaroid) */}
                   <div className="absolute left-[36.9px] top-[76.93px] flex h-[167.59px] w-[207.56px] items-center justify-center">
                     <div className="rotate-[4.45deg] rounded-[11.22px] bg-white p-[5.61px] shadow-md w-[196.3px] h-[152.84px]">
                       <div className="h-[141.62px] w-full overflow-hidden rounded-[5.61px] bg-[#e0e0e0]">
@@ -300,7 +286,6 @@ export default function PromoBanner() {
                     </div>
                   </div>
 
-                  {/* Card 2 (Center Polaroid) */}
                   <div className="absolute left-[189.01px] top-[145.46px] z-10 h-[152.84px] w-[196.3px] rounded-[11.22px] bg-white p-[5.61px] shadow-md">
                     <div className="h-[141.62px] w-full overflow-hidden rounded-[5.61px] bg-[#e0e0e0]">
                       <img
@@ -317,7 +302,6 @@ export default function PromoBanner() {
                     </span>
                   </div>
 
-                  {/* Card 3 (Top-Right Featured Polaroid) */}
                   <div className="absolute left-[325.37px] top-[8.93px] z-10 flex h-[195.63px] w-[239.13px] items-center justify-center">
                     <div className="-rotate-[6.22deg] h-[172.64px] w-[221.74px] overflow-hidden rounded-[12.67px] bg-white p-[6.34px] shadow-[0px_3.143px_7.072px_1.572px_rgba(0,0,0,0.25)]">
                       <div className="h-[159.97px] w-full overflow-hidden rounded-[6.34px] bg-[#e0e0e0]">
@@ -344,7 +328,6 @@ export default function PromoBanner() {
         </div>
       </div>
 
-      {/* Interactive 3-dot Indicator matching Figma geometry */}
       <div
         className="flex items-center justify-center gap-[16px]"
         role="tablist"

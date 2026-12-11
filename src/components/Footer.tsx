@@ -38,7 +38,7 @@ export default function Footer({ onSelectCategory }: FooterProps) {
     <footer className="w-full bg-[#2c3c4d] text-white">
       <div className="mx-auto max-w-[1440px] px-5 py-[56px] sm:px-10 lg:px-[72px] lg:py-[64px]">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-[72px]">
-          {/* Brand & Social Column */}
+          {/* Kolom Brand & Social */}
           <div className="flex flex-1 flex-col gap-[44px] min-w-0">
             <div className="flex flex-col gap-[22px]">
               <Link
@@ -120,7 +120,7 @@ export default function Footer({ onSelectCategory }: FooterProps) {
             </div>
           </div>
 
-          {/* Telusuri Column */}
+          {/* Kolom Telusuri */}
           <div className="flex flex-col gap-[22px] shrink-0">
             <p className="font-nunito text-[22px] font-semibold leading-[1.6] text-white">
               Telusuri
@@ -140,7 +140,7 @@ export default function Footer({ onSelectCategory }: FooterProps) {
             </ul>
           </div>
 
-          {/* Bantuan Column */}
+          {/* Kolom Bantuan */}
           <div className="flex flex-col gap-[22px] shrink-0">
             <p className="font-nunito text-[22px] font-semibold leading-[1.6] text-white">
               Bantuan
@@ -176,7 +176,7 @@ export default function Footer({ onSelectCategory }: FooterProps) {
             </ul>
           </div>
 
-          {/* Subscribe Column */}
+          {/* Kolom subscribe */}
           <div className="flex flex-col gap-[22px] w-full sm:w-[339px] shrink-0">
             <p className="font-nunito text-[22px] font-semibold leading-[1.6] text-white">
               Berlangganan Berita Terbaru

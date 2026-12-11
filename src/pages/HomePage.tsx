@@ -41,7 +41,6 @@ export default function HomePage({
   const recommendationRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    // If selected portal does not support the active category, switch category to 'terbaru'
     if (!portalSupportsCategory(selectedPortal, activeCategory)) {
       onSelectCategory('terbaru');
       return;
@@ -111,7 +110,7 @@ export default function HomePage({
 
   return (
     <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-14 lg:gap-[96px] xl:gap-[112px] px-5 py-8 sm:px-10 lg:px-[72px] lg:py-[56px]">
-      {/* Multi-Portal Filter Bar + Headline Section */}
+      {/* Filter semua portal + headline section */}
       <div className="flex flex-col gap-8 lg:gap-10">
         <PortalFilterBar
           selectedPortal={selectedPortal}
@@ -152,7 +151,7 @@ export default function HomePage({
         )}
       </div>
 
-      {/* Berita Terpopuler Section */}
+      {/* Berita terpopuler */}
       {loading ? (
         <div className="flex flex-col gap-[32px]">
           <div className="flex items-center gap-[16px] py-[12px]">
@@ -182,7 +181,7 @@ export default function HomePage({
         !error && <PopularNewsSection articles={popularArticles} variant="horizontal" />
       )}
 
-      {/* Rekomendasi Untuk Anda Section */}
+      {/* Rekomendasi untuk anda */}
       <section
         ref={recommendationRef}
         aria-label="Rekomendasi Untuk Anda"
@@ -201,7 +200,7 @@ export default function HomePage({
             )}
           </div>
 
-          {/* Search Input matching Figma Input v1 (w-[492px]) */}
+          {/* Search input */}
           <div className="flex h-[54px] lg:h-[62px] w-full md:w-[380px] lg:w-[492px] items-center gap-[10px] rounded-[8px] border border-[#e0e0e0] bg-white px-[16px] py-[12px] focus-within:border-[#0090ff]">
             <input
               type="text"
@@ -236,7 +235,7 @@ export default function HomePage({
           </div>
         </div>
 
-        {/* 4x2 Card Grid matching Figma 276px cards + 64px gap inside 1296px */}
+        {/* Card grid */}
         {loading ? (
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 xl:gap-[64px]">
             {Array.from({ length: 8 }, (_, idx) => (
@@ -289,7 +288,7 @@ export default function HomePage({
         )}
       </section>
 
-      {/* Promotional Tour Banner matching Figma S - Ads Banner */}
+      {/* Ads banner */}
       <PromoBanner />
     </main>
   );

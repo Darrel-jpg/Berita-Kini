@@ -39,7 +39,7 @@ export default function NewsCard({ article, compact = false }: NewsCardProps) {
         </span>
       </div>
 
-      {/* Text Content matching Figma Card */}
+      {/* Text Content */}
       <div
         className={`flex w-full flex-col items-start ${
           compact ? 'gap-[11.4px] px-[7.6px]' : 'gap-[12px] px-[8px]'
