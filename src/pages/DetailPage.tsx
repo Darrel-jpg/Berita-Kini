@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
 import CommentSection from '../components/CommentSection';
 import NewsCard from '../components/NewsCard';
@@ -231,25 +230,19 @@ export default function DetailPage({ onSelectCategory }: DetailPageProps) {
               </p>
 
               {article.link && (
-                <div className="mt-2 flex w-full flex-col gap-3 rounded-[12px] border border-[#e0e0e0] bg-[#f8fafc] p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="font-inter text-[14px] font-semibold text-[#333333]">
-                      Sumber Resmi: {article.portalName}
-                    </span>
-                    <span className="font-inter text-[13px] font-normal text-[#526071] break-all line-clamp-1">
-                      {article.link}
-                    </span>
-                  </div>
-                  <a
-                    href={article.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[8px] border border-[#0090ff] bg-[#e2f2ff] px-[20px] py-[12px] font-inter text-[15px] font-medium text-[#0090ff] transition-colors hover:bg-[#0090ff] hover:text-white"
-                  >
-                    <span>Baca Artikel Asli</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                </div>
+                <a
+                  href={article.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-[8px] py-1 font-inter text-[16px] font-medium leading-[24px] text-[#0090ff] transition-opacity hover:opacity-80 hover:underline"
+                >
+                  <span>Baca selengkapnya di {article.portalName}</span>
+                  <img
+                    src={FIGMA_ASSETS.arrowUpRight}
+                    alt=""
+                    className="block max-w-none shrink-0"
+                  />
+                </a>
               )}
             </div>
           </article>
