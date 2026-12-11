@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #0090ff;
+  --brand-secondary-bg: #e2f2ff;
+  --brand-mint: #00caa3;
+  --dark-600: #2c3c4d;
+  --dark-700: #1f2b39;
+  --dark-800: #111b26;
+  --text-primary: #333333;
+  --text-body: #4f4f4f;
+  --text-secondary: #526071;
+  --text-tertiary: #959ea9;
+  --text-muted: #828282;
+  --border-default: #e0e0e0;
+  --border-soft: #f2f2f2;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #333333;
+    background-color: #ffffff;
+  }
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-nunito {
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+.font-sora {
+  font-family: 'Sora', sans-serif;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
